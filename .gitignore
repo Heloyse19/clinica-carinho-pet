@@ -1,0 +1,43 @@
+.env
+config/database.php       # se tiver credenciais diretas (mas usamos .env)
+config/db.php
+config/config.php
+
+# Dependências (se usar composer no futuro)
+/vendor/
+composer.lock
+composer.phar
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.cache
+
+# Arquivos de IDE/editor
+.vscode/
+
+# Arquivos de teste/scripts temporários
+test_*.php
+criar_admin.php
+create_tables.php
+testar_conexao*.php
+
+# Arquivos de backup
+*.bak
+*.old
+*.swp
+
+# Logs de erro do PHP
+error_log
+php_errors.log
+
+*.pem
+*.crt
+*.key
+
+/uploads/
+/temp/
+
+sess_*
