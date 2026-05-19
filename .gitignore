@@ -1,5 +1,5 @@
 .env
-config/database.php       # se tiver credenciais diretas (mas usamos .env)
+config/database.php
 config/db.php
 config/config.php
 
