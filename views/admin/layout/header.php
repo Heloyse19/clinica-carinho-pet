@@ -143,7 +143,7 @@ if (!isset($_SESSION['admin_logado'])) {
         <button class="menu-toggle" id="menuToggle">
             <i class="bi bi-list"></i>
         </button>
-        <img src="../../assets/img/logo.png" alt="Logo" class="logo">
+        <img src="/clinica-vet/assets/img/Logo.png" alt="Logo" class="logo">
     </div>
     <div style="position: relative;">
         <div class="avatar" id="avatarBtn">
@@ -158,10 +158,10 @@ if (!isset($_SESSION['admin_logado'])) {
 <!-- Sidebar -->
 <div class="sidebar" id="sidebar">
     <nav class="nav flex-column">
-        <a class="nav-link" href="dashboard.php">
+        <a class="nav-link" href="/clinica-vet/views/admin/dashboard.php">
             <i class="bi bi-speedometer2"></i> Dashboard
         </a>
-        <a class="nav-link" href="#">
+        <a class="nav-link" href="/clinica-vet/controllers/TutorController.php?action=listar">
             <i class="bi bi-people"></i> Clientes
         </a>
         <a class="nav-link" href="#">
@@ -170,8 +170,8 @@ if (!isset($_SESSION['admin_logado'])) {
         <a class="nav-link" href="#">
             <i class="bi bi-envelope"></i> Gerenciar Emails
         </a>
-        <a class="nav-link text-white" href="../../controllers/AuthController.php?action=logout">
-            <i class="bi bi-box-arrow-right"></i> Sair
+        <a class="nav-link text-white" href="/clinica-vet/controllers/AuthController.php?action=logout">
+        <i class="bi bi-box-arrow-right"></i> Sair
         </a>
     </nav>
 </div>
