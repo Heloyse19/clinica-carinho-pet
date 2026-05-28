@@ -3,6 +3,8 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
+date_default_timezone_set('America/Sao_Paulo');
+
 if (!isset($_SESSION['admin_logado'])) {
     header("Location: /clinica-vet/views/admin/login.php");
     exit;
@@ -50,16 +52,22 @@ class TutorController {
                 return ['sucesso' => false, 'erros' => ['CPF ou e-mail já cadastrado.']];
             }
 
+            $timezone = new DateTimeZone('America/Sao_Paulo');
+            $agora = new DateTime('now', $timezone);
+            $dataHoraBrasilia = $agora->format('Y-m-d H:i:s');
+
+
             $senhaHash = password_hash($dados['senha'], PASSWORD_DEFAULT);
-            $sql = "INSERT INTO tutores (nome, cpf, telefone, email, senha_hash) 
-                    VALUES (:nome, :cpf, :telefone, :email, :senha_hash)";
+            $sql = "INSERT INTO tutores (nome, cpf, telefone, email, senha_hash, created_at) 
+                    VALUES (:nome, :cpf, :telefone, :email, :senha_hash, :created_at)";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
                 ':nome' => $dados['nome'],
                 ':cpf' => $dados['cpf'],
                 ':telefone' => $dados['telefone'],
                 ':email' => $dados['email'],
-                ':senha_hash' => $senhaHash
+                ':senha_hash' => $senhaHash,
+                ':created_at' => $dataHoraBrasilia
             ]);
             return ['sucesso' => true, 'id' => $this->db->lastInsertId()];
         } catch (PDOException $e) {

@@ -164,6 +164,9 @@ if (!isset($_SESSION['admin_logado'])) {
         <a class="nav-link" href="/clinica-vet/controllers/TutorController.php?action=listar">
             <i class="bi bi-people"></i> Clientes
         </a>
+        <a class="nav-link" href="/clinica-vet/controllers/PetController.php?action=listar">
+            <i class="bi bi-heart"></i> Pets
+        </a>
         <a class="nav-link" href="#">
             <i class="bi bi-calendar-event"></i> Agendamentos
         </a>
