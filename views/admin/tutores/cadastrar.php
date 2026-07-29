@@ -41,6 +41,9 @@ require_once $rootDir . '/views/admin/layout/header.php';
                 <div class="col-md-6 mb-3">
                     <label for="senha" class="form-label">Senha *</label>
                     <input type="password" class="form-control" id="senha" name="senha" required>
+                    <small class="form-text text-muted">
+                        Mínimo 8 caracteres, incluindo letra maiúscula, minúscula, número e caractere especial (ex: @, #, $, %).
+                    </small>
                 </div>
             </div>
             <button type="submit" class="btn btn-primary">Salvar</button>

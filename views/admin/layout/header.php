@@ -167,10 +167,10 @@ if (!isset($_SESSION['admin_logado'])) {
         <a class="nav-link" href="/clinica-vet/controllers/PetController.php?action=listar">
             <i class="bi bi-heart"></i> Pets
         </a>
-        <a class="nav-link" href="#">
+        <a class="nav-link" href="/clinica-vet/controllers/AgendamentoController.php?action=listar">
             <i class="bi bi-calendar-event"></i> Agendamentos
         </a>
-        <a class="nav-link" href="#">
+        <a class="nav-link" href="\clinica-vet\404.php">
             <i class="bi bi-envelope"></i> Gerenciar Emails
         </a>
         <a class="nav-link text-white" href="/clinica-vet/controllers/AuthController.php?action=logout">

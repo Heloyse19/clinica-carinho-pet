@@ -5,7 +5,7 @@ require_once $rootDir . '/views/admin/layout/header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>Editar Tutor</h1>
-    <a href="/clinica-vet/views/admin/tutores/listar.php" class="btn btn-secondary">Voltar</a>
+    <a href="/clinica-vet/controllers/TutorController.php?action=listar" class="btn btn-secondary">Voltar</a>
 </div>
 
 <div class="card shadow-sm">

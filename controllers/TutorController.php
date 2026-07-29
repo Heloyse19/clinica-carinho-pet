@@ -19,7 +19,7 @@ class TutorController {
         $this->db = Database::getInstance()->getConnection();
     }
 
-    // Listar todos os tutores (ordenado por ID)
+    // Listar todos os tutores
     public function listar() {
         try {
             $stmt = $this->db->query("SELECT * FROM tutores ORDER BY id ASC");
@@ -55,7 +55,6 @@ class TutorController {
             $timezone = new DateTimeZone('America/Sao_Paulo');
             $agora = new DateTime('now', $timezone);
             $dataHoraBrasilia = $agora->format('Y-m-d H:i:s');
-
 
             $senhaHash = password_hash($dados['senha'], PASSWORD_DEFAULT);
             $sql = "INSERT INTO tutores (nome, cpf, telefone, email, senha_hash, created_at) 
@@ -147,8 +146,16 @@ class TutorController {
         }
         if ($id === null && empty($dados['senha'])) {
             $erros[] = "Senha é obrigatória.";
-        } elseif (!empty($dados['senha']) && strlen($dados['senha']) < 6) {
-            $erros[] = "Senha deve ter no mínimo 6 caracteres.";
+        } elseif (!empty($dados['senha'])) {
+            $senha = $dados['senha'];
+            $temMaiuscula = preg_match('/[A-Z]/', $senha);
+            $temMinuscula = preg_match('/[a-z]/', $senha);
+            $temNumero = preg_match('/[0-9]/', $senha);
+            $temEspecial = preg_match('/[\W_]/', $senha);
+            $tamanhoMinimo = strlen($senha) >= 8;
+            if (!$temMaiuscula || !$temMinuscula || !$temNumero || !$temEspecial || !$tamanhoMinimo) {
+                $erros[] = "A senha deve ter no mínimo 8 caracteres, incluindo letra maiúscula, minúscula, número e caractere especial (ex: @, #, $, %, etc.).";
+            }
         }
         return $erros;
     }
