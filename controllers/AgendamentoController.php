@@ -199,6 +199,29 @@ if ($action === 'buscar_pets') {
     exit;
 }
 
+if ($action === 'buscar') {
+    $id = $_GET['id'] ?? 0;
+    $agendamento = $controller->buscar($id);
+    if ($agendamento) {
+        // Busca também tutor e pet para enviar no email
+        $stmt = $controller->db->prepare("SELECT t.nome as tutor_nome, p.nome as pet_nome, t.email as tutor_email 
+                                          FROM agendamentos a
+                                          JOIN tutores t ON a.tutor_id = t.id
+                                          JOIN pets p ON a.pet_id = p.id
+                                          WHERE a.id = :id");
+        $stmt->execute([':id' => $id]);
+        $dados = $stmt->fetch();
+        $agendamento['tutor_nome'] = $dados['tutor_nome'];
+        $agendamento['pet_nome'] = $dados['pet_nome'];
+        $agendamento['tutor_email'] = $dados['tutor_email'];
+        header('Content-Type: application/json');
+        echo json_encode($agendamento);
+    } else {
+        echo json_encode(['erro' => 'Agendamento não encontrado']);
+    }
+    exit;
+}
+
 if ($action === 'listar') {
     $agendamentos = $controller->listar();
     $msg = $_GET['msg'] ?? '';

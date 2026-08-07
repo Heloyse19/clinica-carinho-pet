@@ -2,6 +2,7 @@
 config/database.php
 config/db.php
 config/config.php
+js/config.js
 
 # Dependências (se usar composer no futuro)
 /vendor/
